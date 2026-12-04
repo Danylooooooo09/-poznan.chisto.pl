@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101b2b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Czysto Planer" />
+    <meta name="description" content="Planer instalacji Czysto: dodaj zdjęcie, wpisz wymiary, oszacuj materiały i sprawdź produkty w Leroy Merlin." />
+    <link rel="canonical" href="https://chisto-poznan-pl.vercel.app/app/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./app.css" />
+    <title>Planer instalacji — Czysto</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Czysto — сантехнические услуги">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CZYSTO<span class="brand-accent">.</span><small data-i18n="brandSubtitle">ПЛАНИРОВЩИК ТРУБ</small></span>
+        </a>
+        <a class="site-link" href="/" data-i18n="backToSite">Сайт услуг</a>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+          <button type="button" data-language="uk" aria-pressed="false">UA</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">PLANOWANIE INSTALACJI</span></p>
+          <h1 data-i18n="heading">Zaplanuj trasę.<br /><span>Policz materiały.</span></h1>
+          <p class="intro-copy" data-i18n="intro">Dodaj zdjęcie, wpisz podstawowe wymiary i przygotuj wstępne zestawienie materiałów.</p>
+          <div class="step-indicator"><span>01</span><i></i><span>02</span><i></i><span>03</span><small data-i18n="steps">FOTO · POMIAR · WYCENA</small></div>
+        </section>
+
+        <form id="estimate-form" novalidate>
+          <section class="card photo-card">
+            <div class="section-title">
+              <span class="section-number">01</span>
+              <div><h2 data-i18n="photoTitle">Zdjęcie instalacji</h2><p data-i18n="photoSubtitle">Zrób zdjęcie rur lub wybierz je z galerii.</p></div>
+            </div>
+            <label class="photo-picker" for="pipe-photo">
+              <input id="pipe-photo" type="file" accept="image/*" capture="environment" />
+              <span class="camera-icon" aria-hidden="true">＋</span>
+              <span class="photo-prompt" data-i18n="photoPrompt">Dodaj zdjęcie</span>
+              <span class="photo-help" data-i18n="photoHelp">Zdjęcie pozostaje na tym urządzeniu</span>
+              <img id="photo-preview" alt="" hidden />
+            </label>
+            <p class="privacy-note" data-i18n="photoDisclaimer">Zdjęcie nie jest analizowane ani wysyłane. Trasę i wymiary wpisujesz samodzielnie.</p>
+          </section>
+
+          <section class="card measurement-card">
+            <div class="section-title">
+              <span class="section-number">02</span>
+              <div><h2 data-i18n="measureTitle">Dane instalacji</h2><p data-i18n="measureSubtitle">Wprowadź przybliżone wymiary.</p></div>
+            </div>
+            <label class="field-label" for="system-type" data-i18n="systemLabel">Rodzaj instalacji</label>
+            <select id="system-type" name="systemType">
+              <option value="water" data-i18n="waterOption">Woda — PEX / PPR</option>
+              <option value="sewer" data-i18n="sewerOption">Kanalizacja — PVC</option>
+              <option value="heating" data-i18n="heatingOption">Ogrzewanie — PEX</option>
+            </select>
+
+            <div class="fields-grid">
+              <label>
+                <span class="field-label" data-i18n="lengthLabel">Długość trasy</span>
+                <span class="input-unit"><input id="pipe-length" name="pipeLength" type="number" min="1" max="100" step="0.5" value="8" inputmode="decimal" required /><span>m</span></span>
+              </label>
+              <label>
+                <span class="field-label" data-i18n="bendsLabel">Kolana / załamania</span>
+                <span class="input-unit"><input id="bend-count" name="bendCount" type="number" min="0" max="30" step="1" value="4" inputmode="numeric" required /><span>×</span></span>
+              </label>
+            </div>
+            <label class="field-label" for="pipe-diameter" data-i18n="diameterLabel">Średnica nominalna</label>
+            <select id="pipe-diameter" name="diameter">
+              <option value="16">16 mm</option>
+              <option value="20" selected>20 mm</option>
+              <option value="25">25 mm</option>
+              <option value="32">32 mm</option>
+              <option value="40">40 mm</option>
+              <option value="50">50 mm</option>
+              <option value="75">75 mm</option>
+              <option value="110">110 mm</option>
+            </select>
+            <button class="primary-button" type="submit"><span data-i18n="calculateButton">Oblicz materiały</span><span aria-hidden="true">↗</span></button>
+            <p id="form-message" class="form-message" role="alert" hidden></p>
+          </section>
+        </form>
+
+        <section id="estimate-result" class="card result-card" aria-live="polite" hidden>
+          <div class="section-title">
+            <span class="section-number">03</span>
+            <div><h2 data-i18n="resultTitle">Wstępne zestawienie</h2><p data-i18n="resultSubtitle">Orientacyjna ilość i koszt materiałów.</p></div>
+          </div>
+          <div class="route-preview" aria-label="Schematic route preview">
+            <div class="route-caption"><span data-i18n="routeCaption">SCHEMAT TRASY</span><span id="route-meta"></span></div>
+            <svg viewBox="0 0 320 100" role="img" aria-label="Schematic pipe route">
+              <path class="route-glow" d="M22 69H92V29H158V69H224V38H298" />
+              <path class="route-line" d="M22 69H92V29H158V69H224V38H298" />
+              <circle cx="22" cy="69" r="6" /><circle id="route-end" cx="298" cy="38" r="6" />
+            </svg>
+          </div>
+          <ul id="material-list" class="material-list"></ul>
+          <div class="estimate-total"><span data-i18n="totalLabel">Szacunkowy koszt materiałów</span><strong id="total-price">—</strong></div>
+          <p class="estimate-disclaimer" data-i18n="estimateDisclaimer">To orientacyjny szacunek oparty na przykładowych cenach, nie oferta sklepu. Nie obejmuje robocizny; sprawdź wymiary i ceny przed zakupem.</p>
+          <a id="whatsapp-link" class="secondary-button" href="https://wa.me/48572394937" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="whatsappButton">Wyślij zapytanie do hydraulika</span><span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <details class="card price-settings">
+          <summary class="section-title price-settings__summary">
+            <span class="section-number">04</span>
+            <span class="price-settings__heading">
+              <span class="price-settings__title" data-i18n="priceTitle">Мой прайс на материалы</span>
+              <span class="price-settings__subtitle" data-i18n="priceSubtitle">Настройте примерные цены; они сохранятся только в этом браузере.</span>
+            </span>
+            <span class="price-settings__chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <p class="price-settings__hint" data-i18n="priceHint">Цены Leroy Merlin не загружаются автоматически. Проверьте стоимость в магазине и внесите её вручную.</p>
+          <div class="price-settings__grid">
+            <fieldset class="price-system" data-price-system="water">
+              <legend data-i18n="waterOption">Woda — PEX / PPR</legend>
+              <label><span data-i18n="pipeRateLabel">Труба</span><span class="input-unit"><input id="price-water-pipeRate" type="number" min="0" max="100000" step="0.01" value="8" data-price-field="pipeRate" /><span data-i18n="ratePerMeter">zł/m</span></span></label>
+              <label><span data-i18n="fittingsRateLabel">Фитинги</span><span class="input-unit"><input id="price-water-fittingRate" type="number" min="0" max="100000" step="0.01" value="7" data-price-field="fittingRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="clampsRateLabel">Хомуты</span><span class="input-unit"><input id="price-water-clampRate" type="number" min="0" max="100000" step="0.01" value="3" data-price-field="clampRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="valvesRateLabel">Краны</span><span class="input-unit"><input id="price-water-valveRate" type="number" min="0" max="100000" step="0.01" value="32" data-price-field="valveRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+            </fieldset>
+            <fieldset class="price-system" data-price-system="sewer">
+              <legend data-i18n="sewerOption">Kanalizacja — PVC</legend>
+              <label><span data-i18n="pipeRateLabel">Труба</span><span class="input-unit"><input id="price-sewer-pipeRate" type="number" min="0" max="100000" step="0.01" value="23" data-price-field="pipeRate" /><span data-i18n="ratePerMeter">zł/m</span></span></label>
+              <label><span data-i18n="fittingsRateLabel">Фитинги</span><span class="input-unit"><input id="price-sewer-fittingRate" type="number" min="0" max="100000" step="0.01" value="12" data-price-field="fittingRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="clampsRateLabel">Хомуты</span><span class="input-unit"><input id="price-sewer-clampRate" type="number" min="0" max="100000" step="0.01" value="3" data-price-field="clampRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="valvesRateLabel">Краны</span><span class="input-unit"><input id="price-sewer-valveRate" type="number" min="0" max="100000" step="0.01" value="0" data-price-field="valveRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+            </fieldset>
+            <fieldset class="price-system" data-price-system="heating">
+              <legend data-i18n="heatingOption">Ogrzewanie — PEX</legend>
+              <label><span data-i18n="pipeRateLabel">Труба</span><span class="input-unit"><input id="price-heating-pipeRate" type="number" min="0" max="100000" step="0.01" value="11" data-price-field="pipeRate" /><span data-i18n="ratePerMeter">zł/m</span></span></label>
+              <label><span data-i18n="fittingsRateLabel">Фитинги</span><span class="input-unit"><input id="price-heating-fittingRate" type="number" min="0" max="100000" step="0.01" value="9" data-price-field="fittingRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="clampsRateLabel">Хомуты</span><span class="input-unit"><input id="price-heating-clampRate" type="number" min="0" max="100000" step="0.01" value="3" data-price-field="clampRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+              <label><span data-i18n="valvesRateLabel">Краны</span><span class="input-unit"><input id="price-heating-valveRate" type="number" min="0" max="100000" step="0.01" value="36" data-price-field="valveRate" /><span data-i18n="ratePerPiece">zł/szt.</span></span></label>
+            </fieldset>
+          </div>
+          <div class="price-settings__actions">
+            <button id="save-prices" class="primary-button" type="button"><span data-i18n="savePrices">Сохранить цены</span><span aria-hidden="true">✓</span></button>
+            <button id="reset-prices" class="reset-button" type="button" data-i18n="resetPrices">Вернуть примерные цены</button>
+          </div>
+          <p id="price-message" class="price-message" role="status" aria-live="polite" hidden></p>
+        </details>
+
+        <aside class="notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p data-i18n="capabilityNote">To pierwsza wersja planera: zdjęcie + ręczne pomiary i orientacyjny kalkulator. Automatyczny skan 3D, LiDAR i analiza AI nie są jeszcze dostępne.</p>
+        </aside>
+      </main>
+
+      <footer><span>CZYSTO · POZNAŃ</span><a href="/" data-i18n="backToSite">Сайт услуг</a></footer>
+    </div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

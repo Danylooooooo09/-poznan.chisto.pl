@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Czysto — Pipe Planner",
+  "short_name": "Czysto Planer",
+  "description": "Pipe photos, measurements, a materials estimate and product search.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f2",
+  "theme_color": "#101b2b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
