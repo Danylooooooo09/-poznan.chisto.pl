@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ru">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Прочистка канализации и сантехнические услуги в Познани и окрестностях. Позвоните или отправьте заявку в WhatsApp."
+      content="Usługi hydrauliczne i udrażnianie kanalizacji w Poznaniu i okolicach. Zadzwoń lub wyślij zapytanie przez WhatsApp."
     />
     <meta name="theme-color" content="#101b2b" />
-    <title>Сантехник и прочистка труб в Познани — Czysto</title>
+    <title>Hydraulik i udrażnianie rur w Poznaniu — Czysto</title>
     <link rel="preconnect" href="https://chisto.pl" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
@@ -40,8 +40,13 @@
           <a href="#services">Услуги</a>
           <a href="#approach">Как работаем</a>
           <a href="#faq">Вопросы</a>
+          <div class="language-switch" role="group" aria-label="Wybór języka">
+            <button type="button" data-language="pl" aria-pressed="true">PL</button>
+            <button type="button" data-language="ru" aria-pressed="false">RU</button>
+            <button type="button" data-language="uk" aria-pressed="false">UA</button>
+          </div>
           <a class="nav-phone" href="tel:+48572394937">+48 572 394 937</a>
-          <a class="button button--small button--accent" href="https://wa.me/48572394937?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%9F%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8." target="_blank" rel="noreferrer">Написать нам <span aria-hidden="true">↗</span></a>
+          <a class="button button--small button--accent whatsapp-link" data-service="general" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Написать нам <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -55,7 +60,7 @@
             <h1>Проблема с трубами?<br /><span>Решим по делу.</span></h1>
             <p class="hero__lead">Прочистка канализации, диагностика и ремонт труб — для квартир, домов и бизнеса. Сначала разберёмся в ситуации, затем согласуем стоимость.</p>
             <div class="hero__actions">
-              <a class="button button--accent button--large" href="https://wa.me/48572394937?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%9F%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8." target="_blank" rel="noreferrer">Обсудить проблему <span aria-hidden="true">↗</span></a>
+              <a class="button button--accent button--large whatsapp-link" data-service="general" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Обсудить проблему <span aria-hidden="true">↗</span></a>
               <a class="button button--outline button--large" href="tel:+48572394937"><span class="phone-icon" aria-hidden="true">⌕</span> Позвонить</a>
             </div>
             <div class="hero__trust">
@@ -104,25 +109,25 @@
             <article class="service-card service-card--featured">
               <div class="service-card__top"><span class="service-index">01 / САНИТАРНАЯ СИСТЕМА</span><span class="service-arrow">↗</span></div>
               <div class="service-card__visual service-card__visual--drain"><img src="assets/drain-cleaning.svg" alt="" loading="lazy" /></div>
-              <div class="service-card__body"><h3>Прочистка канализации</h3><p>Квартиры, частные дома, заведения и другие объекты.</p><div class="service-card__bottom"><span>от <strong>150 zł</strong></span><a class="whatsapp-link" data-service="Прочистка канализации" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
+              <div class="service-card__body"><h3>Прочистка канализации</h3><p>Квартиры, частные дома, заведения и другие объекты.</p><div class="service-card__bottom"><span>от <strong>150 zł</strong></span><a class="whatsapp-link" data-service="drain" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
             </article>
             <article class="service-card">
               <div class="service-card__top"><span class="service-index">02 / ДИАГНОСТИКА</span><span class="service-arrow">↗</span></div>
               <div class="service-card__visual service-card__visual--camera"><img src="assets/pipe-camera.svg" alt="" loading="lazy" /></div>
-              <div class="service-card__body"><h3>Видеодиагностика</h3><p>Осмотр труб изнутри, чтобы точнее определить место и характер проблемы.</p><div class="service-card__bottom"><span class="service-from">Цена по ситуации</span><a class="whatsapp-link" data-service="Видеодиагностика труб" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
+              <div class="service-card__body"><h3>Видеодиагностика</h3><p>Осмотр труб изнутри, чтобы точнее определить место и характер проблемы.</p><div class="service-card__bottom"><span class="service-from">Цена по ситуации</span><a class="whatsapp-link" data-service="camera" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
             </article>
             <article class="service-card">
               <div class="service-card__top"><span class="service-index">03 / ГИДРОДИНАМИКА</span><span class="service-arrow">↗</span></div>
               <div class="service-card__visual service-card__visual--water"><img src="assets/hydro-cleaning.svg" alt="" loading="lazy" /></div>
-              <div class="service-card__body"><h3>Промывка труб</h3><p>Гидродинамическая очистка труб от загрязнений и отложений.</p><div class="service-card__bottom"><span>от <strong>30 zł/м</strong></span><a class="whatsapp-link" data-service="Гидродинамическая промывка труб" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
+              <div class="service-card__body"><h3>Промывка труб</h3><p>Гидродинамическая очистка труб от загрязнений и отложений.</p><div class="service-card__bottom"><span>от <strong>30 zł/м</strong></span><a class="whatsapp-link" data-service="hydro" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить стоимость <span>↗</span></a></div></div>
             </article>
             <article class="service-card service-card--dark">
               <div class="service-card__top"><span class="service-index">04 / РЕМОНТ И МОНТАЖ</span><span class="service-arrow">↗</span></div>
-              <div class="service-card__body"><span class="service-symbol" aria-hidden="true">⌁</span><h3>Замена и монтаж труб</h3><p>Водопровод, канализация и системы отопления.</p><div class="service-card__bottom"><span>от <strong>120 zł</strong></span><a class="whatsapp-link" data-service="Монтаж или замена труб" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Обсудить работу <span>↗</span></a></div></div>
+              <div class="service-card__body"><span class="service-symbol" aria-hidden="true">⌁</span><h3>Замена и монтаж труб</h3><p>Водопровод, канализация и системы отопления.</p><div class="service-card__bottom"><span>от <strong>120 zł</strong></span><a class="whatsapp-link" data-service="pipes" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Обсудить работу <span>↗</span></a></div></div>
             </article>
             <article class="service-card service-card--wide">
               <div class="service-card__top"><span class="service-index">05 / ДОПОЛНИТЕЛЬНЫЕ РАБОТЫ</span><span class="service-arrow">↗</span></div>
-              <div class="service-card__body"><h3>Колодцы, ливневая система, разморозка</h3><p>Обслуживание смотровых и канализационных колодцев, прочистка ливневой канализации и помощь при замерзании труб.</p><div class="service-card__bottom"><span class="service-from">Оценим задачу индивидуально</span><a class="whatsapp-link" data-service="Дополнительные сантехнические работы" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Описать задачу <span>↗</span></a></div></div>
+              <div class="service-card__body"><h3>Колодцы, ливневая система, разморозка</h3><p>Обслуживание смотровых и канализационных колодцев, прочистка ливневой канализации и помощь при замерзании труб.</p><div class="service-card__bottom"><span class="service-from">Оценим задачу индивидуально</span><a class="whatsapp-link" data-service="other" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Описать задачу <span>↗</span></a></div></div>
             </article>
           </div>
           <p class="price-note">Указаны стартовые цены с исходной страницы. Итог зависит от объёма и сложности работ — стоимость согласуем заранее.</p>
@@ -135,7 +140,7 @@
             <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> ПРОСТО И ПРОЗРАЧНО</div>
             <h2>Сначала понимаем.<br /><span>Потом делаем.</span></h2>
             <p>Чтобы не гадать и не навязывать лишнего, начинаем с разговора: что случилось, где и как давно. Дальше согласуем план.</p>
-            <a class="button button--accent" href="https://wa.me/48572394937?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B." target="_blank" rel="noreferrer">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button button--accent whatsapp-link" data-service="general" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
           <ol class="steps">
             <li><span class="step-number">01</span><div><h3>Расскажите, что случилось</h3><p>Напишите или позвоните — можно приложить фото или видео.</p></div><span class="step-mark">↗</span></li>
@@ -152,7 +157,7 @@
             <div class="eyebrow"><span class="eyebrow__line"></span> ГДЕ РАБОТАЕМ</div>
             <h2>Познань<br /><span>и рядом.</span></h2>
             <p>Выезжаем по Познани и окрестностям. Напишите адрес или район — подтвердим, можем ли приехать.</p>
-            <a class="text-link whatsapp-link" data-service="Выезд сантехника в Познани" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить выезд <span>↗</span></a>
+            <a class="text-link whatsapp-link" data-service="visit" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">Уточнить выезд <span>↗</span></a>
           </div>
           <div class="coverage-map" aria-hidden="true">
             <div class="map-grid"></div>
@@ -203,6 +208,7 @@
             <h2>Расскажите,<br /><span>что случилось.</span></h2>
             <p>Заполните короткую форму — откроется WhatsApp с подготовленным сообщением. Вы сможете проверить его и отправить сами.</p>
             <div class="contact-phone"><span>Или позвоните напрямую</span><a href="tel:+48572394937">+48 572 394 937</a></div>
+            <div class="contact-email"><span>Или напишите на почту</span><a href="mailto:danildyad@gmail.com">danildyad@gmail.com</a></div>
           </div>
           <form class="contact-form" id="contact-form">
             <label for="client-name">Как к вам обращаться?</label>
@@ -234,13 +240,13 @@
           <span class="brand__text">czysto<span>.</span><small>СЕРВИС В ПОЗНАНИ</small></span>
         </a>
         <p>Сантехнические услуги<br />и прочистка труб в Познани</p>
-        <div class="footer-contact"><a href="tel:+48572394937">+48 572 394 937</a><a href="mailto:mail@chisto.pl">mail@chisto.pl</a></div>
-        <a class="footer-whatsapp" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">WhatsApp <span>↗</span></a>
+        <div class="footer-contact"><a href="tel:+48572394937">+48 572 394 937</a><a href="mailto:danildyad@gmail.com">danildyad@gmail.com</a></div>
+        <a class="footer-whatsapp whatsapp-link" data-service="general" href="https://wa.me/48572394937" target="_blank" rel="noreferrer">WhatsApp <span>↗</span></a>
       </div>
       <div class="container footer-bottom"><span>© <span id="year"></span> Czysto · Познань</span><span>Условия и стоимость уточняйте перед заказом.</span></div>
     </footer>
 
-    <a class="floating-contact" href="https://wa.me/48572394937?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%9F%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8." target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp">
+    <a class="floating-contact whatsapp-link" data-service="general" href="https://wa.me/48572394937" target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.48 0 .11 5.37.1 11.97c0 2.1.55 4.14 1.6 5.94L0 24l6.24-1.64a11.93 11.93 0 0 0 5.83 1.48h.01c6.6 0 11.97-5.37 11.97-11.97a11.9 11.9 0 0 0-3.53-8.39ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.88 9.88 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89a9.84 9.84 0 0 1 7 2.9 9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.4c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.53.07-.8.37-.28.3-1.06 1.03-1.06 2.5s1.09 2.9 1.24 3.1c.15.2 2.14 3.27 5.19 4.58.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.28-.2-.58-.35Z" fill="currentColor" /></svg>
       <span>WhatsApp</span>
     </a>
