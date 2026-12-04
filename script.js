@@ -7,6 +7,21 @@ const translations = new Map(Object.entries({
   "Услуги": ["Usługi", "Послуги"],
   "Как работаем": ["Jak pracujemy", "Як ми працюємо"],
   "Вопросы": ["Pytania", "Запитання"],
+  "Планировщик труб": ["Planer rur", "Планувальник труб"],
+  "ПЛАНИРОВЩИК ТРУБОПРОВОДА": ["PLANER INSTALACJI", "ПЛАНУВАЛЬНИК ТРУБОПРОВОДУ"],
+  "Спланируйте трассу.": ["Zaplanuj trasę.", "Сплануйте трасу."],
+  "Оцените материалы.": ["Oszacuj materiały.", "Оцініть матеріали."],
+  "Добавьте фото, укажите тип системы и размеры. Планировщик рассчитает предварительный список материалов и откроет поиск товаров в Leroy Merlin.": ["Dodaj zdjęcie, wybierz typ instalacji i podaj wymiary. Planer przygotuje wstępną listę materiałów i otworzy wyszukiwanie produktów w Leroy Merlin.", "Додайте фото, вкажіть тип системи та розміри. Планувальник складе попередній список матеріалів і відкриє пошук товарів у Leroy Merlin."],
+  "Фото остаётся на вашем устройстве": ["Zdjęcie pozostaje na Twoim urządzeniu", "Фото залишається на вашому пристрої"],
+  "Ручные замеры и редактируемый прайс": ["Ręczne pomiary i edytowalny cennik", "Ручні заміри та редагований прайс"],
+  "Заявка сантехнику через WhatsApp": ["Zapytanie do hydraulika przez WhatsApp", "Запит сантехніку через WhatsApp"],
+  "Открыть планировщик": ["Otwórz planer", "Відкрити планувальник"],
+  "Предварительная схема трубопровода": ["Wstępny schemat instalacji", "Попередня схема трубопроводу"],
+  "Схема трубы с поворотами": ["Schemat rury z kolankami", "Схема труби з поворотами"],
+  "СХЕМА ТРАССЫ": ["SCHEMAT TRASY", "СХЕМА ТРАСИ"],
+  "Материалы и количество": ["Materiały i ilości", "Матеріали та кількість"],
+  "Расчёт по вашему прайсу": ["Obliczenia według Twojego cennika", "Розрахунок за вашим прайсом"],
+  "ПОИСК ТОВАРОВ ↗": ["WYSZUKIWANIE PRODUKTÓW ↗", "ПОШУК ТОВАРІВ ↗"],
   "Написать нам": ["Napisz do nas", "Написати нам"],
   "САНТЕХНИЧЕСКАЯ СЛУЖБА · ПОЗНАНЬ": ["USŁUGI HYDRAULICZNE · POZNAŃ", "САНТЕХНІЧНА СЛУЖБА · ПОЗНАНЬ"],
   "Проблема с трубами?": ["Problem z rurami?", "Проблема з трубами?"],
@@ -126,9 +141,9 @@ const pageTitles = {
 };
 
 const descriptions = {
-  pl: "Usługi hydrauliczne i udrażnianie kanalizacji w Poznaniu i okolicach. Zadzwoń lub wyślij zapytanie przez WhatsApp.",
-  ru: "Прочистка канализации и сантехнические услуги в Познани и окрестностях. Позвоните или отправьте заявку в WhatsApp.",
-  uk: "Прочищення каналізації та сантехнічні послуги у Познані й околицях. Зателефонуйте або надішліть запит у WhatsApp."
+  pl: "Usługi hydrauliczne i udrażnianie kanalizacji w Poznaniu. Zaplanuj instalację, oszacuj materiały i skontaktuj się przez WhatsApp.",
+  ru: "Сантехнические услуги в Познани. Спланируйте трубопровод, оцените материалы и отправьте заявку в WhatsApp.",
+  uk: "Сантехнічні послуги у Познані. Сплануйте трубопровід, оцініть матеріали та надішліть запит у WhatsApp."
 };
 
 const serviceNames = {
@@ -226,6 +241,10 @@ function applyLanguage(language) {
 
   document.querySelectorAll(".language-switch").forEach((switcher) => {
     switcher.setAttribute("aria-label", language === "pl" ? "Wybór języka" : language === "uk" ? "Вибір мови" : "Выбор языка");
+  });
+
+  document.querySelectorAll("[data-planner-link]").forEach((link) => {
+    link.href = `/app/?lang=${language}`;
   });
 
   window.siteLanguage = language;
